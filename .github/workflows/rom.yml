@@ -1,0 +1,12 @@
+name: rom
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/src ghcr.io/stephane-d/sgdk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rom
+          path: out/rom.bin
